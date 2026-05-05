@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RantangKu - Makanan Enak Langsung ke Kost</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-utensils"></i>
+                <span>RantangKu</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" onclick="showSection('home')">Home</a>
+                <a href="#" class="nav-link" onclick="showSection('orders')">Pesanan</a>
+                <a href="#" class="nav-link" onclick="showSection('profile')">Profil</a>
+            </nav>
+            <div class="user-actions">
+                <button class="btn-login" onclick="showLoginModal()">Login</button>
+                <button class="btn-cart" onclick="showCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Makanan Enak <br> Langsung ke Kost</h1>
+                    <p>Pilih makanan favoritmu dari rumah makan terdekat. Pesan sekarang!</p>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Cari makanan...">
+                        <button onclick="searchFood()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategori -->
+            <div class="container">
+                <div class="section-title">
+                    <h2>Kategori Populer</h2>
+                </div>
+                <div class="categories">
+                    <div class="category-card" onclick="filterByCategory('nasi')">
+                        <i class="fas fa-rice"></i>
+                        <span>Nasi</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('ayam')">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <span>Ayam</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('mie')">
+                        <i class="fas fa-utensil-spoon"></i>
+                        <span>Mie</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('minuman')">
+                        <i class="fas fa-coffee"></i>
+                        <span>Minuman</span>
+                    </div>
+                </div>
+
+                <!-- Restoran -->
+                <div class="section-title">
+                    <h2>Restoran Terdekat</h2>
+                </div>
+                <div class="restaurants" id="restaurants">
+                    <!-- Restaurants akan di-generate oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <div class="container">
+                <h2>Pesanan Saya</h2>
+                <div class="orders-list" id="ordersList">
+                    <p class="empty-state">Belum ada pesanan</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="container">
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <img src="https://via.placeholder.com/80" alt="Profile" class="profile-avatar">
+                        <h3 id="userName">Guest</h3>
+                        <p id="userEmail">Silakan login untuk melihat profil</p>
+                    </div>
+                    <button class="btn-primary" onclick="showLoginModal()">Kelola Profil</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: Rp <span id="cartTotal">0</span></strong>
+                <button class="btn-checkout" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login ke RantangKu</h3>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchAuth('login')">Login</button>
+                <button class="tab-btn" onclick="switchAuth('register')">Daftar</button>
+            </div>
+            <form id="authForm" class="auth-form">
+                <div id="loginFields">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary full-width">Login</button>
+                </div>
+                <div id="registerFields" style="display: none;">
+                    <input type="text" id="regName" placeholder="Nama Lengkap" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <input type="tel" id="regPhone" placeholder="No. HP" required>
+                    <button type="submit" class="btn-primary full-width">Daftar</button>
+                </div>
+            </form>
+            <div class="auth-footer">
+                <p>Buat akun <strong>Pelaku Usaha?</strong> <a href="#" onclick="showBusinessModal()">Klik di sini</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Modal -->
+    <div id="businessModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Daftar Pelaku Usaha</h3>
+                <span class="close" onclick="closeBusinessModal()">&times;</span>
+            </div>
+            <form id="businessForm">
+                <input type="text" placeholder="Nama Restoran" id="businessName" required>
+                <input type="email" placeholder="Email Pemilik" id="businessEmail" required>
+                <input type="password" placeholder="Password" id="businessPassword" required>
+                <input type="text" placeholder="Alamat Restoran" id="businessAddress" required>
+                <button type="submit" class="btn-primary full-width">Daftar Bisnis</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
